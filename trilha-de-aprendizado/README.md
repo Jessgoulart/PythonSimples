@@ -36,6 +36,7 @@ Isso é o **degrau 1**. Sério, todo mundo começou aqui. O resto é só continu
 \* *Tempo estimado estudando ~1h por dia. Não é prova — é ritmo sustentável.*
 
 ➡️ Depois de cada fase, há **projetos práticos** em [`projetos-praticos.md`](./projetos-praticos.md).
+🎥 E **videoaulas para cada fase** (em português ou com legenda) em [`videoaulas.md`](./videoaulas.md).
 
 ---
 
@@ -73,4 +74,5 @@ e ele está todo aqui. 💪
 - [`fase-05-agentes.md`](./fase-05-agentes.md)
 - [`fase-06-producao.md`](./fase-06-producao.md)
 - [`projetos-praticos.md`](./projetos-praticos.md)
+- [`videoaulas.md`](./videoaulas.md) — 🎥 videoaulas por fase (pt / com legenda)
 - [`glossario.md`](./glossario.md) — dicionário de termos técnicos
