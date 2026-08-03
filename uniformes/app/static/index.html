@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d5c63" />
+  <title>Rouparia · Controle de Uniformes</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/app/icone.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/app/estilos.css" />
+</head>
+<body>
+
+<!-- ------------------------------------------------------------------ Login -->
+<section id="tela-login" class="tela-login">
+  <form id="form-login" class="cartao-login">
+    <div class="marca">
+      <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <path d="M18 4h12l2 5 8 3v10h-6v22H14V22H8V12l8-3z" fill="currentColor" opacity=".9"/>
+        <path d="M24 20v12M18 26h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Rouparia</h1>
+        <p>Controle de uniformes hospitalares</p>
+      </div>
+    </div>
+    <label>Usuário<input name="login" autocomplete="username" required autofocus /></label>
+    <label>Senha<input name="senha" type="password" autocomplete="current-password" required /></label>
+    <button class="botao primario" type="submit">Entrar</button>
+    <p id="erro-login" class="erro" hidden></p>
+    <p class="dica">Demonstração: <code>admin / uniformes2026</code></p>
+  </form>
+</section>
+
+<!-- -------------------------------------------------------------- Aplicação -->
+<div id="aplicacao" hidden>
+  <header class="cabecalho">
+    <div class="marca compacta">
+      <svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+        <path d="M18 4h12l2 5 8 3v10h-6v22H14V22H8V12l8-3z" fill="currentColor"/>
+      </svg>
+      <strong>Rouparia</strong>
+    </div>
+    <div class="indicadores">
+      <span id="selo-conexao" class="selo online" title="Estado da conexão">on-line</span>
+      <span id="selo-fila" class="selo fila" hidden>0 na fila</span>
+      <span id="selo-ia" class="selo ia" title="Provedor de conferência visual">IA</span>
+    </div>
+    <div class="usuario">
+      <span id="nome-operador"></span>
+      <button id="botao-sair" class="botao fantasma pequeno">Sair</button>
+    </div>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button class="aba ativa" data-painel="entrega">Entrega</button>
+    <button class="aba" data-painel="devolucao">Devolução</button>
+    <button class="aba" data-painel="colaboradores">Colaboradores</button>
+    <button class="aba" data-painel="estoque">Estoque</button>
+    <button class="aba" data-painel="indicadores">Painel</button>
+    <button class="aba" data-painel="auditoria">Auditoria</button>
+  </nav>
+
+  <main>
+    <!-- ============================================== Entrega / Devolução -->
+    <section id="painel-entrega" class="painel ativo" data-operacao="ENTREGA"></section>
+    <section id="painel-devolucao" class="painel" data-operacao="DEVOLUCAO"></section>
+
+    <!-- ==================================================== Colaboradores -->
+    <section id="painel-colaboradores" class="painel">
+      <div class="barra-ferramentas">
+        <input id="busca-colaborador" type="search" placeholder="Buscar por nome ou matrícula…" />
+        <button id="btn-novo-colaborador" class="botao secundario">+ Colaborador</button>
+      </div>
+      <div id="lista-colaboradores" class="grade-cartoes"></div>
+      <div id="detalhe-colaborador"></div>
+    </section>
+
+    <!-- ========================================================== Estoque -->
+    <section id="painel-estoque" class="painel">
+      <div class="barra-ferramentas">
+        <input id="busca-item" type="search" placeholder="Filtrar peças…" />
+        <button id="btn-novo-item" class="botao secundario">+ Peça</button>
+      </div>
+      <div id="tabela-estoque"></div>
+    </section>
+
+    <!-- ======================================================== Painel BI -->
+    <section id="painel-indicadores" class="painel">
+      <div id="cartoes-resumo" class="grade-metricas"></div>
+      <div class="grade-graficos">
+        <article class="cartao">
+          <header class="cartao-cabecalho">
+            <h3>Consumo por período</h3>
+            <select id="agrupamento-consumo">
+              <option value="setor">por setor</option>
+              <option value="tipo">por tipo de peça</option>
+              <option value="colaborador">por colaborador</option>
+              <option value="item">por SKU</option>
+            </select>
+          </header>
+          <div id="grafico-consumo"></div>
+        </article>
+        <article class="cartao">
+          <header class="cartao-cabecalho"><h3>Entregas por dia</h3></header>
+          <div id="grafico-serie"></div>
+        </article>
+      </div>
+      <article class="cartao">
+        <header class="cartao-cabecalho">
+          <h3>Alertas de peças não devolvidas</h3>
+          <span id="resumo-alertas" class="sutil"></span>
+        </header>
+        <div id="lista-alertas"></div>
+      </article>
+    </section>
+
+    <!-- ======================================================== Auditoria -->
+    <section id="painel-auditoria" class="painel">
+      <article class="cartao">
+        <header class="cartao-cabecalho">
+          <h3>Integridade do livro-razão</h3>
+          <div>
+            <button id="btn-verificar" class="botao secundario pequeno">Verificar cadeia</button>
+            <button id="btn-exportar" class="botao fantasma pequeno">Exportar CSV</button>
+          </div>
+        </header>
+        <div id="resultado-auditoria" class="sutil">
+          Cada movimentação guarda o hash da anterior. Verificar recalcula a cadeia inteira
+          e aponta o primeiro registro adulterado, se houver.
+        </div>
+      </article>
+      <article class="cartao">
+        <header class="cartao-cabecalho">
+          <h3>Movimentações</h3>
+          <select id="filtro-movimentacao">
+            <option value="">todas</option>
+            <option value="ENTREGA">entregas</option>
+            <option value="DEVOLUCAO">devoluções</option>
+            <option value="REPOSICAO">reposições</option>
+          </select>
+        </header>
+        <div id="lista-movimentacoes"></div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal" hidden><div class="modal-conteudo"></div></div>
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<script src="/app/app.js" type="module"></script>
+</body>
+</html>

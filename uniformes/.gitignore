@@ -1,0 +1,11 @@
+# Dados de execução: banco, fotos das bancadas e assinaturas nunca vão para o repositório
+dados/
+*.db
+*.db-wal
+*.db-shm
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

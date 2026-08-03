@@ -1,0 +1,21 @@
+{
+  "name": "Rouparia — Controle de Uniformes Hospitalares",
+  "short_name": "Rouparia",
+  "description": "Entrega e devolução de uniformes com foto, conferência por IA e auditoria — sem RFID.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d5c63",
+  "theme_color": "#0d5c63",
+  "lang": "pt-BR",
+  "categories": ["medical", "productivity", "business"],
+  "icons": [
+    {
+      "src": "/app/icone.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

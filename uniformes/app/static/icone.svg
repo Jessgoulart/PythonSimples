@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rouparia">
+  <rect width="512" height="512" rx="112" fill="#0d5c63"/>
+  <path d="M196 104h120l18 46 74 28v96h-54v210H158V274h-54v-96l74-28z"
+        fill="#eaf6f6" opacity=".96"/>
+  <path d="M256 250v120M206 300h100" stroke="#0d5c63" stroke-width="26" stroke-linecap="round"/>
+</svg>
